@@ -1,0 +1,29 @@
+{% extends 'main.html'%}
+{% block content %}
+{% if page == 'login' %}
+<div>
+    <form method="POST" action="">
+    {% csrf_token %}
+    <h1><label>Username</label>
+    <input type="text" name="username" placeholder="Enter Username Here">
+    <label>Password</label>
+    <input type="text" name="password" placeholder="Enter the Password">
+    <input type="submit" value="Login">
+</form></h1>
+<p>you not register yet</p>
+<a href="{% url 'register' %}">register</a>
+</div>
+{% else %}
+<div>
+    <form method="POST" action="">
+   {% csrf_token %}
+   {{form.as_p}}
+   <input type="submit" value="submit">
+    </form>
+</div>
+
+<p>already register just login</p>
+<a href="{% url 'login'%}">login</a>
+{%endif%}
+
+{% endblock content %}

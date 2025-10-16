@@ -1,0 +1,13 @@
+{% extends 'main.html' %}
+{% block content%}
+
+<div>
+    <form method="POST" action="">
+    {%csrf_token %}
+    <p>Are Sure About that "{{obj}}" to delete </p>
+    <a href="{{request.META.HTTP_REFERER}}">GO back</a>
+    <input type="submit" value="confirm">
+</form>
+</div>
+
+{% endblock content %}
